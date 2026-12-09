@@ -64,3 +64,13 @@ export function formatEventDate(iso: string): string {
     timeZone: "UTC",
   }).format(new Date(`${iso}T00:00:00Z`));
 }
+
+// "2027-01-14" -> "Jan 14, 2027" (UTC so the day never shifts).
+export function formatEventDateShort(iso: string): string {
+  return new Intl.DateTimeFormat("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(`${iso}T00:00:00Z`));
+}

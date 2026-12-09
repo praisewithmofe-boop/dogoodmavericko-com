@@ -14,14 +14,29 @@ const getServerNow = (): number | null => null;
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-// Counts down to midnight at the start of `date` (YYYY-MM-DD) in the visitor's
-// own time zone — the same target the Impact & Income summit page uses.
-export function EventCountdown({ date }: { date: string }) {
+// Seconds left until midnight at the start of `date` (YYYY-MM-DD) in the
+// visitor's own time zone — the same target the Impact & Income summit page
+// uses. null until the browser has taken over.
+function useSecondsLeft(date: string): number | null {
   const now = useSyncExternalStore(subscribe, getNow, getServerNow);
-
   const [year, month, day] = date.split("-").map(Number);
   const target = Math.floor(new Date(year, month - 1, day).getTime() / 1000);
-  const remaining = now === null ? null : target - now;
+  return now === null ? null : target - now;
+}
+
+function splitTime(remaining: number | null): string[] {
+  if (remaining === null) return ["--", "--", "--", "--"];
+  return [
+    String(Math.floor(remaining / 86400)),
+    pad(Math.floor((remaining % 86400) / 3600)),
+    pad(Math.floor((remaining % 3600) / 60)),
+    pad(remaining % 60),
+  ];
+}
+
+// Four boxes (Days / Hrs / Min / Sec) for the event card.
+export function EventCountdown({ date }: { date: string }) {
+  const remaining = useSecondsLeft(date);
 
   if (remaining !== null && remaining <= 0) {
     return (
@@ -31,15 +46,7 @@ export function EventCountdown({ date }: { date: string }) {
     );
   }
 
-  const parts =
-    remaining === null
-      ? ["--", "--", "--", "--"]
-      : [
-          String(Math.floor(remaining / 86400)),
-          pad(Math.floor((remaining % 86400) / 3600)),
-          pad(Math.floor((remaining % 3600) / 60)),
-          pad(remaining % 60),
-        ];
+  const parts = splitTime(remaining);
   const labels = ["Days", "Hrs", "Min", "Sec"];
 
   return (
@@ -51,5 +58,21 @@ export function EventCountdown({ date }: { date: string }) {
         </div>
       ))}
     </div>
+  );
+}
+
+// One-line "35d 03h 32m 24s" for the announcement bar.
+export function EventCountdownInline({ date }: { date: string }) {
+  const remaining = useSecondsLeft(date);
+
+  if (remaining !== null && remaining <= 0) {
+    return <span className="font-semibold text-gold-light">Happening today</span>;
+  }
+
+  const [d, h, m, s] = splitTime(remaining);
+  return (
+    <span role="timer" aria-label="Time until the event" className="font-semibold tabular-nums text-gold-light">
+      {d}d {h}h {m}m {s}s
+    </span>
   );
 }

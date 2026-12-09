@@ -27,7 +27,7 @@ export function SiteHeader() {
         className={`sticky top-0 z-50 border-b transition-[background-color,border-color,padding,box-shadow] duration-300 ${
           scrolled
             ? "border-border bg-paper/90 py-3 shadow-[0_1px_0_0_rgba(0,0,0,0.04)] backdrop-blur-md"
-            : "border-transparent bg-paper py-5"
+            : "border-transparent bg-paper py-4"
         }`}
       >
         <div className="mx-auto flex w-full max-w-(--container-max) items-center justify-between px-6 md:px-10">

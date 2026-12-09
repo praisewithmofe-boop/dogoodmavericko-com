@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Bricolage_Grotesque } from "next/font/google";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { EventAlertBar } from "@/components/layout/EventAlertBar";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SITE_DESCRIPTION, SITE_URL } from "@/lib/seo";
 import { siteLd } from "@/lib/structured-data";
@@ -27,6 +28,7 @@ export default function RootLayout({
     <html lang="en" className={`${bricolage.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-paper">
         <JsonLd data={siteLd()} />
+        <EventAlertBar />
         <SiteHeader />
         <main className="flex-1">{children}</main>
         <SiteFooter />

@@ -40,7 +40,7 @@ export function MobileNav({ isOpen, onClose, onOpenSearch }: MobileNavProps) {
       inert={!isOpen}
     >
       <div
-        className={`flex min-h-full flex-col justify-between px-6 pt-28 pb-10 transition-transform duration-300 ${
+        className={`flex min-h-full flex-col justify-between px-6 pt-40 pb-10 transition-transform duration-300 ${
           isOpen ? "translate-y-0" : "-translate-y-4"
         }`}
       >
