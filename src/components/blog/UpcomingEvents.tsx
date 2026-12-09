@@ -1,6 +1,7 @@
 import { PageContainer } from "@/components/layout/PageContainer";
 import { CtaButton } from "@/components/ui/CtaButton";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { EventCountdown } from "@/components/blog/EventCountdown";
 import { formatEventDate, getUpcomingEvents } from "@/lib/events";
 import { eventLd } from "@/lib/structured-data";
 
@@ -35,15 +36,19 @@ export function UpcomingEvents({ className = "" }: { className?: string }) {
                   <p className="max-w-prose text-body-lg text-fog">{event.description}</p>
                 ) : null}
               </div>
-              <CtaButton
-                href={event.url}
-                variant="primary"
-                size="lg"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {event.ctaLabel} →
-              </CtaButton>
+              <div className="flex flex-col gap-4">
+                {event.countdown ? <EventCountdown date={event.date} /> : null}
+                <CtaButton
+                  href={event.url}
+                  variant="primary"
+                  size="lg"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full"
+                >
+                  {event.ctaLabel} →
+                </CtaButton>
+              </div>
             </article>
           ))}
         </div>

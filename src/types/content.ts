@@ -121,5 +121,6 @@ export interface SiteEvent {
   description: string;
   url: string; // where people go to book / register
   ctaLabel: string;
+  countdown: boolean; // live countdown on the card (set `countdown: false` to hide)
   draft?: boolean;
 }

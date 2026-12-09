@@ -33,6 +33,7 @@ function readEventFile(filename: string): SiteEvent | undefined {
     description: data.description ?? "",
     url: data.url,
     ctaLabel: data.ctaLabel ?? "Learn more",
+    countdown: data.countdown !== false,
     draft: Boolean(data.draft),
   };
 }
