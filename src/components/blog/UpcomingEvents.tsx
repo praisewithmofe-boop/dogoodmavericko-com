@@ -5,13 +5,14 @@ import { formatEventDate, getUpcomingEvents } from "@/lib/events";
 import { eventLd } from "@/lib/structured-data";
 
 // Upcoming events from content/events/*.mdx, shown at the top of the blog.
-// Renders nothing when there is no upcoming event.
-export function UpcomingEvents() {
+// Renders nothing when there is no upcoming event. `className` lets a page add
+// its own vertical spacing (the blog page gets it from the sections around it).
+export function UpcomingEvents({ className = "" }: { className?: string }) {
   const events = getUpcomingEvents();
   if (events.length === 0) return null;
 
   return (
-    <section aria-label="Upcoming events" className="bg-paper">
+    <section aria-label="Upcoming events" className={`bg-paper ${className}`}>
       <PageContainer>
         <div className="flex flex-col gap-6">
           {events.map((event) => (

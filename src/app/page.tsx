@@ -3,6 +3,7 @@ import { buildMetadata, SITE_DESCRIPTION } from "@/lib/seo";
 import { getPageOgImagePath } from "@/lib/og-images";
 import { Terrific30OptIn } from "@/components/home/Terrific30OptIn";
 import { Hero } from "@/components/home/Hero";
+import { UpcomingEvents } from "@/components/blog/UpcomingEvents";
 import { AboutIntro } from "@/components/home/AboutIntro";
 import { StartHere } from "@/components/home/StartHere";
 import { FeaturedArticle } from "@/components/home/FeaturedArticle";
@@ -25,6 +26,7 @@ export default function Home() {
   return (
     <div className="flex flex-col">
       <Hero />
+      <UpcomingEvents className="py-12 md:py-16" />
       <AboutIntro />
       <Terrific30OptIn />
       <StartHere />
