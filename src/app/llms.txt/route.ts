@@ -3,6 +3,7 @@ import { getAllEpisodes } from "@/lib/podcast";
 import { getAllVideos } from "@/lib/videos";
 import { PODCAST_NAME, SITE_NAME, SOCIAL_LINKS } from "@/lib/constants";
 import { SITE_DESCRIPTION, canonicalUrl } from "@/lib/seo";
+import { formatEventDate, getUpcomingEvents } from "@/lib/events";
 
 export const dynamic = "force-static";
 
@@ -13,6 +14,7 @@ export function GET() {
   const posts = getAllPosts();
   const episodes = getAllEpisodes();
   const videos = getAllVideos();
+  const events = getUpcomingEvents();
 
   const lines: string[] = [
     `# ${SITE_NAME}`,
@@ -33,6 +35,14 @@ export function GET() {
     `- [Terrific 30](${canonicalUrl("/terrific-30")}): A free online community for people exploring entrepreneurship and online business.`,
     `- [Contact](${canonicalUrl("/contact")}): Get in touch.`,
     "",
+    ...(events.length
+      ? [
+          "## Upcoming events",
+          "",
+          ...events.map((e) => `- [${e.title}](${e.url}): ${formatEventDate(e.date)} (${e.location}). ${e.description}`),
+          "",
+        ]
+      : []),
     "## Blog posts",
     "",
     ...posts.map((p) => `- [${p.title}](${canonicalUrl(`/blog/${p.slug}`)}): ${p.excerpt}`),

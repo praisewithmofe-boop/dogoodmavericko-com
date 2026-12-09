@@ -4,6 +4,7 @@ import { getPageOgImagePath } from "@/lib/og-images";
 import { Section } from "@/components/layout/PageContainer";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { FeaturedArticle } from "@/components/blog/FeaturedArticle";
+import { UpcomingEvents } from "@/components/blog/UpcomingEvents";
 import { BlogIndexClient } from "@/components/blog/BlogIndexClient";
 import { getAllPosts, toArticleSummary } from "@/lib/content";
 import { BLOG_CATEGORIES } from "@/lib/constants";
@@ -32,6 +33,8 @@ export default function BlogPage() {
           description="Faith, freedom, entrepreneurship, and everything in between — the same ideas that have made the biggest difference in my own life."
         />
       </Section>
+
+      <UpcomingEvents />
 
       {featured ? <FeaturedArticle article={featured} /> : null}
 

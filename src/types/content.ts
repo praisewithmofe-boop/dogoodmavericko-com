@@ -107,3 +107,19 @@ export interface VideoMeta {
 export interface Video extends VideoMeta {
   content: string; // raw MDX description
 }
+
+// Frontmatter shape for content/events/*.mdx — an upcoming event shown on the
+// blog page. The event disappears by itself once `date` (or `endDate`) has
+// passed; set `draft: true` to hide it earlier.
+export interface SiteEvent {
+  slug: string;
+  title: string;
+  date: string; // ISO date, e.g. "2027-01-14"
+  endDate?: string; // ISO date, for multi-day events
+  location: string; // e.g. "Online"
+  host?: string;
+  description: string;
+  url: string; // where people go to book / register
+  ctaLabel: string;
+  draft?: boolean;
+}

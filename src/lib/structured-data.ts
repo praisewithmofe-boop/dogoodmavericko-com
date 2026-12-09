@@ -1,6 +1,6 @@
 import { PODCAST_NAME, PODCAST_PLATFORMS, SITE_NAME, SOCIAL_LINKS } from "@/lib/constants";
 import { SITE_DESCRIPTION, SITE_URL, absoluteUrl, canonicalUrl } from "@/lib/seo";
-import type { BlogPost, PodcastEpisode, Video } from "@/types/content";
+import type { BlogPost, PodcastEpisode, SiteEvent, Video } from "@/types/content";
 
 const CONTEXT = "https://schema.org";
 
@@ -180,5 +180,24 @@ export function videoObjectLd(video: Video, imagePath: string) {
     embedUrl: `https://www.youtube.com/embed/${video.youtubeId}`,
     url: canonicalUrl(`/videos/${video.slug}`),
     publisher,
+  };
+}
+
+// Online event. Google needs a name, start date, and location; a VirtualLocation
+// pointing at the event page is the right "location" for an online event.
+export function eventLd(event: SiteEvent) {
+  return {
+    "@context": CONTEXT,
+    "@type": "Event",
+    name: event.title,
+    description: event.description,
+    startDate: event.date,
+    ...(event.endDate ? { endDate: event.endDate } : {}),
+    eventStatus: "https://schema.org/EventScheduled",
+    eventAttendanceMode: "https://schema.org/OnlineEventAttendanceMode",
+    location: { "@type": "VirtualLocation", url: event.url },
+    organizer: event.host && event.host !== SITE_NAME ? { "@type": "Person", name: event.host } : author,
+    url: event.url,
+    inLanguage: "en-US",
   };
 }
